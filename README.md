@@ -50,7 +50,7 @@ EduVex is a **cross-platform desktop application** (Windows, macOS, Linux) that 
 - **Indian Language First** — Full multi-language teaching in English, Hindi, Tamil, Telugu, Kannada, Marathi, Bengali, and Odia — with Servam 3B for Indian-language LLM responses.
 - **Intelligent Multi-Agent Pipeline** — A full agent system handles lessons, doubt resolution, quizzes, diagram generation, code execution/visualization, and adaptive remediation.
 
-The app is designed so that a student in rural India with a ₹8,000 laptop and zero internet gets the same personalised, interactive AI tutoring as a student at a top private school.
+Built offline-first and designed to scale globally — EduVex is being expanded to support curricula from around the world, bringing the same quality of personalised AI tutoring to every student regardless of geography, income, or internet access.
 
 ---
 
@@ -499,11 +499,9 @@ eduverse/
 
 ### The Vision
 
-> **Every child in India deserves a brilliant personal tutor — regardless of their school, city, income, or internet connection.**
+> **Every student in the world deserves a brilliant personal tutor — regardless of their school, country, income, or internet connection.**
 
-EduVex is being built to be the **Duolingo + Khan Academy + GPT-4 Tutor** of India — but offline-first, built around the NCERT curriculum that 250 million CBSE students already study, and delivered in every major Indian language.
-
-Long-term mission: a student in rural Odisha with an ₹8,000 laptop gets the same quality of personalised, interactive AI tutoring as a student at the most expensive private school in Delhi.
+EduVex started as an NCERT-aligned AI tutor for Indian students, but the vision is far bigger: a universal, offline-first learning platform that adapts to any curriculum, any language, and any student on Earth. We are continuously adding new concepts, subjects, and teaching techniques — and plan to expand support to curricula worldwide, making world-class personalised education accessible to every learner, everywhere.
 
 ---
 
