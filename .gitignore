@@ -1,0 +1,54 @@
+# ── Dependencies ──────────────────────────────────────────────────────────────
+node_modules/
+
+# ── Build outputs ─────────────────────────────────────────────────────────────
+dist/
+out/
+build/*.exe
+build/*.dmg
+build/*.AppImage
+
+# ── Environment & secrets — NEVER commit API keys ─────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Editor / OS ───────────────────────────────────────────────────────────────
+.DS_Store
+.vscode/extensions.json
+*.log*
+.eslintcache
+
+# ── Python generated files ────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+*.egg
+.pytest_cache/
+
+# ── Python virtual environment ────────────────────────────────────────────────
+venv/
+.venv/
+env/
+.env_python/
+
+# ── NCERT vault & vector DB (user data — too large for git) ───────────────────
+python/vault/
+python/chroma/
+python/benchmark_results.json
+
+# ── Electron builder artefacts ────────────────────────────────────────────────
+output/
+release/
+
+# ── Temp files created by Claude Code sessions ────────────────────────────────
+tmpclaude-*
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+nul
+*.bak
+*.tmp

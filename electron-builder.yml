@@ -1,0 +1,72 @@
+appId: com.eduvex.app
+productName: EduVex
+copyright: Copyright © 2025 EduVex
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+extraResources:
+  - from: python
+    to: python
+    filter:
+      - '**/*.py'
+      - 'requirements.txt'
+      - '!**/__pycache__/**'
+      - '!**/*.pyc'
+asarUnpack:
+  - resources/**
+win:
+  executableName: EduVex
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  artifactName: EduVex-${version}-setup.exe
+  shortcutName: EduVex
+  uninstallDisplayName: EduVex AI Tutor
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  menuCategory: Education
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  perMachine: false
+  runAfterFinish: true
+  installerLanguages:
+    - en_US
+  license: LICENSE
+  installerSidebar: build/installer-sidebar.bmp
+  installerHeader: build/installer-header.bmp
+  include: build/installer.nsh
+mac:
+  icon: build/icon.icns
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    - NSMicrophoneUsageDescription: EduVex may use the microphone for voice input.
+    - NSDocumentsFolderUsageDescription: EduVex stores lesson data in Documents.
+    - NSDownloadsFolderUsageDescription: EduVex downloads NCERT PDFs here.
+  notarize: false
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+dmg:
+  artifactName: EduVex-${version}.dmg
+linux:
+  icon: build/icon.png
+  target:
+    - AppImage
+    - deb
+  maintainer: eduvex@example.com
+  category: Education
+  description: NCERT AI Tutor for Class 1-12 CBSE students
+appImage:
+  artifactName: EduVex-${version}.AppImage
+npmRebuild: false
+publish:
+  provider: github
+  releaseType: release

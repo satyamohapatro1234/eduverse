@@ -1,0 +1,102 @@
+{
+  "_comment": "EduVex LLM Configuration — LLM Strategy doc v1.0",
+  "llm_providers": {
+    "local_models": {
+      "phi3_mini": {
+        "model_name": "phi3:mini",
+        "ollama_tag": "phi3:mini",
+        "size_gb": 2.2,
+        "tokens_per_sec": 42,
+        "roles": ["teacher", "director", "math", "explanation", "general"],
+        "priority": 1,
+        "required": true
+      },
+      "llama3_2_3b": {
+        "model_name": "llama3.2:3b",
+        "ollama_tag": "llama3.2:3b",
+        "size_gb": 2.1,
+        "tokens_per_sec": 45,
+        "roles": ["code", "shell", "debug", "programming", "openclaw"],
+        "priority": 1,
+        "required": true
+      },
+      "servam_3b": {
+        "model_name": "servam:3b",
+        "ollama_tag": "servam:3b",
+        "size_gb": 3.0,
+        "tokens_per_sec": 40,
+        "roles": ["teacher_hindi", "explanation_regional", "general"],
+        "languages": ["hi", "ta", "te", "kn", "mr", "bn", "or"],
+        "priority": 2,
+        "required": false,
+        "enabled_from_phase": 7,
+        "install_note": "Run: ollama pull servam:3b"
+      }
+    },
+    "cloud_models": {
+      "gemini": {
+        "model": "gemini/gemini-1.5-flash",
+        "model_premium": "gemini/gemini-1.5-pro",
+        "cost_per_1k_tokens_usd": 0.00050,
+        "priority": 1,
+        "roles": ["advanced_doubt", "multi_turn", "explanation"],
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      "openai": {
+        "model": "gpt-4o-mini",
+        "model_premium": "gpt-4o",
+        "cost_per_1k_tokens_usd": 0.00015,
+        "priority": 2,
+        "roles": ["advanced_doubt", "code", "reasoning"],
+        "api_key_env": "OPENAI_API_KEY"
+      },
+      "anthropic": {
+        "model": "claude-3-haiku-20240307",
+        "model_premium": "claude-3-opus-20240229",
+        "cost_per_1k_tokens_usd": 0.00025,
+        "priority": 3,
+        "roles": ["reasoning", "complex_math", "doubt"],
+        "api_key_env": "ANTHROPIC_API_KEY"
+      }
+    }
+  },
+  "language_routing": {
+    "en": "phi3:mini",
+    "hi": "servam:3b",
+    "ta": "servam:3b",
+    "te": "servam:3b",
+    "kn": "servam:3b",
+    "mr": "servam:3b",
+    "bn": "servam:3b",
+    "or": "servam:3b"
+  },
+  "request_type_routing": {
+    "code":                "llama3.2:3b",
+    "shell":               "llama3.2:3b",
+    "debug":               "llama3.2:3b",
+    "programming":         "llama3.2:3b",
+    "math":                "phi3:mini",
+    "calculus":            "phi3:mini",
+    "algebra":             "phi3:mini",
+    "physics_problem":     "phi3:mini",
+    "chemistry_equation":  "phi3:mini",
+    "explanation":         "language_dependent",
+    "doubt":               "cloud_preferred",
+    "general":             "phi3:mini"
+  },
+  "performance": {
+    "model_unload_after_minutes": 5,
+    "max_context_tokens": 4096,
+    "default_max_tokens": 1024,
+    "teacher_max_tokens": 300,
+    "doubt_max_tokens": 512,
+    "director_max_tokens": 900
+  },
+  "disk_requirements": {
+    "models_cache_gb": 10,
+    "ncert_pdfs_gb": 2,
+    "chroma_index_gb": 1,
+    "other_gb": 1,
+    "total_recommended_gb": 15
+  }
+}

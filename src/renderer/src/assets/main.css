@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base:          #0A0A0F;
+  --color-surface:          #12121A;
+  --color-surface-elevated: #1A1A28;
+  --color-border:           #2A2A40;
+  --color-primary:          #6C63FF;
+  --color-cyan:             #00D9FF;
+  --color-success:          #22D3A0;
+  --color-warning:          #FFAA00;
+  --color-error:            #FF4F6A;
+  --color-text-primary:     #F0F0FF;
+  --color-text-muted:       #8080A8;
+  --color-text-disabled:    #404060;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%; width: 100%; overflow: hidden;
+  background-color: #0A0A0F; color: #F0F0FF;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #12121A; }
+::-webkit-scrollbar-thumb { background: #2A2A40; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6C63FF; }
+
+.drag-region { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+
+.glass {
+  background: rgba(18,18,26,0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid #2A2A40;
+}
+
+.glow-primary { box-shadow: 0 0 20px rgba(108,99,255,0.3); }
+.glow-cyan    { box-shadow: 0 0 20px rgba(0,217,255,0.3); }
+.glow-error   { box-shadow: 0 0 20px rgba(255,79,106,0.4); }
+
+@keyframes pulse-glow {
+  0%,100% { box-shadow: 0 0 15px rgba(255,79,106,0.4); }
+  50%     { box-shadow: 0 0 30px rgba(255,79,106,0.8); }
+}
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+@keyframes typing-dot {
+  0%,60%,100% { transform: translateY(0); opacity: 0.4; }
+  30%         { transform: translateY(-6px); opacity: 1; }
+}
+.typing-dot { animation: typing-dot 1.2s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
